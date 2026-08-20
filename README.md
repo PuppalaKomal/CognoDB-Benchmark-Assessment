@@ -259,7 +259,3 @@ overall "winner" — the assignment is about methodology, not a verdict.)*
 - All dependencies are pinned in `requirements.txt`.
 - `scripts/run_all.sh` is the single entry point that reproduces every
   number in this README from a clean checkout plus a filled-in `.env`.
-
-## 10. License
-
-MIT — see `LICENSE`.
