@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+dataset/soc-pokec-relationships.txt.gz
+dataset/sample.csv
+dataset/nodes.csv
+dataset/edges.csv
+.DS_Store

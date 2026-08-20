@@ -1,0 +1,62 @@
+# Every platform benchmarked here must run on comparable free/entry-tier
+# resources. Fill in "advertised_specs" with the real numbers from each
+# platform's pricing/docs page before you run anything — these are what
+# get reproduced in the README results table.
+#
+# load_batch_size overrides the loader's default batch size for that
+# platform. Burstable free tiers (0.5 vCPU) time out on large UNWIND
+# batches — CognoDB's c0 instance in particular needs a much smaller
+# batch than a normal deployment would use. If a platform still times
+# out at its configured size, lower it further and re-run just that
+# platform's load step.
+#
+# Nothing secret lives in this file. Credentials are read from the env
+# vars named below (see .env.example).
+
+platforms:
+  - name: cognodb
+    kind: bolt
+    uri_env: COGNODB_URI
+    user_env: COGNODB_USER
+    password_env: COGNODB_PASSWORD
+    database: neo4j
+    load_batch_size: 50
+    advertised_specs: "c0 free tier — burstable 0.5 vCPU, 256 MB RAM, 1 GB disk"
+
+  - name: neo4j_aura_free
+    kind: bolt
+    uri_env: AURA_URI
+    user_env: AURA_USER
+    password_env: AURA_PASSWORD
+    database: neo4j
+    load_batch_size: 300
+    advertised_specs: "AuraDB Free — 1 GB RAM, shared vCPU, 1 GB storage (verify current limits at neo4j.com/pricing before the run)"
+
+  - name: memgraph_cloud
+    kind: bolt
+    uri_env: MEMGRAPH_URI
+    user_env: MEMGRAPH_USER
+    password_env: MEMGRAPH_PASSWORD
+    database: memgraph
+    supports_call_size: false
+    load_batch_size: 200
+    advertised_specs: "Memgraph Cloud free/trial tier — verify current vCPU/RAM/storage at memgraph.com/pricing before the run"
+
+  - name: arangodb_oasis
+    kind: arangodb
+    hosts_env: ARANGO_HOSTS
+    user_env: ARANGO_USER
+    password_env: ARANGO_PASSWORD
+    database: bench
+    load_batch_size: 500
+    advertised_specs: "ArangoDB Oasis free trial — verify current vCPU/RAM/storage at arangodb.com/pricing before the run"
+
+  - name: falkordb_cloud
+    kind: falkordb
+    host_env: FALKORDB_HOST
+    port_env: FALKORDB_PORT
+    password_env: FALKORDB_PASSWORD
+    graph_name: bench
+    ssl: true
+    load_batch_size: 100
+    advertised_specs: "FalkorDB Cloud free tier — verify current vCPU/RAM/storage at falkordb.com/pricing before the run"

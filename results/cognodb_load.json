@@ -1,0 +1,14 @@
+{
+  "platform": "cognodb",
+  "node_count": 203,
+  "edge_count": 2000,
+  "node_load_seconds": 7.044,
+  "edge_load_seconds": 31.963,
+  "total_load_seconds": 39.007,
+  "nodes_per_second": 28.8,
+  "relationships_per_second": 62.6,
+  "indexed_properties": [
+    "Node.id",
+    "Node.group"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "source": "SNAP soc-Pokec-relationships (https://snap.stanford.edu/data/soc-Pokec.html)",
+  "sampling_method": "BFS sample from a random seed node (see download_dataset.py)",
+  "node_count": 203,
+  "edge_count": 2000,
+  "n_groups": 20,
+  "prepared_at_unix": 1787159867
+}
